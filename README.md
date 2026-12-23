@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/chandan-itian/Music/releases/download/v2.5.0/Music.apk">
+    <a href="https://github.com/chandan-itian/Music/releases/download/v2.9.0/Music.apk">
       <img src="https://img.shields.io/badge/Download_Universal_APK-Music.apk-E11D48?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
     </a>
   </p>
@@ -24,7 +24,7 @@
 
 **Music** is a high-performance, ad-free music streaming app for Android powered by modern open-source technologies. It streams high-quality music from YouTube Music without interruptions, providing background playback, offline caching, real-time synchronized lyrics, audio equalization, and a sleek Material 3 user interface.
 
-Developed and maintained by **[Chandan Singh](https://github.com/chandan-itian)**.
+Developed and maintained by **[Chandan Kumar](https://github.com/chandan-itian)**.
 
 ---
 
@@ -34,8 +34,8 @@ Get the pre-signed, install-ready APK for your Android device:
 
 | Package | Architecture | Size | Link |
 |---|---|---|---|
-| **Music Universal APK** *(Recommended)* | All Android Devices (Universal) | ~57 MB | [**Download Music.apk**](https://github.com/chandan-itian/Music/releases/download/v2.5.0/Music.apk) |
-| **Music ARM64 APK** | Modern 64-bit Phones (Fastest) | ~29 MB | [**Download arm64 APK**](https://github.com/chandan-itian/Music/releases/download/v2.5.0/androidApp-arm64-v8a-release.apk) |
+| **Music Universal APK** *(Recommended)* | All Android Devices (Universal) | ~57 MB | [**Download Music.apk**](https://github.com/chandan-itian/Music/releases/download/v2.9.0/Music.apk) |
+| **Music ARM64 APK** | Modern 64-bit Phones (Fastest) | ~29 MB | [**Download arm64 APK**](https://github.com/chandan-itian/Music/releases/download/v2.9.0/androidApp-arm64-v8a-release.apk) |
 
 > 💡 *Or browse all release assets on the [Official Releases Page](https://github.com/chandan-itian/Music/releases).*
 
@@ -77,7 +77,7 @@ Get the pre-signed, install-ready APK for your Android device:
 
 ## 📲 Installation Guide
 
-1. Download **[Music.apk](https://github.com/chandan-itian/Music/releases/download/v2.5.0/Music.apk)** to your Android phone.
+1. Download **[Music.apk](https://github.com/chandan-itian/Music/releases/download/v2.9.0/Music.apk)** to your Android phone.
 2. Tap the downloaded APK file.
 3. If your browser asks to *"Install unknown apps"*, tap **Settings** and turn on **"Allow from this source"**.
 4. Tap **Install** and launch **Music**!
@@ -99,7 +99,7 @@ This project uses modern Android development practices and Kotlin Multiplatform:
 
 ## 👤 Author & Connect
 
-- **Author:** Chandan Singh
+- **Author:** Chandan Kumar
 - **Instagram:** [@chandan_krr_singh](https://www.instagram.com/chandan_krr_singh)
 - **GitHub:** [@chandan-itian](https://github.com/chandan-itian)
 
@@ -114,5 +114,5 @@ This project uses modern Android development practices and Kotlin Multiplatform:
 ---
 
 <div align="center">
-  <sub>Music v2.5.0 • Developed with ❤️ by Chandan Singh</sub>
+  <sub>Music v2.9.0 • Developed with ❤️ by Chandan Kumar</sub>
 </div>

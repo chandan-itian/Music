@@ -24,7 +24,7 @@ fun EndOfPage(withoutCredit: Boolean = false) {
     ) {
         if (!withoutCredit) {
             Text(
-                "Music v2.5.0" + "\nChandan Singh",
+                "Music v2.9.0" + "\nChandan Kumar",
                 style = typo().bodySmall,
                 textAlign = TextAlign.Center,
                 modifier =

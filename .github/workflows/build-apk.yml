@@ -61,21 +61,23 @@ jobs:
       - name: Upload APKs to Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Music-APK-v2.5.0
+          name: Music-APK-v2.9.0
           path: output_apks/
           retention-days: 30
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
-        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         with:
-          tag_name: v2.5.0
-          name: "Music v2.5.0"
+          tag_name: v2.9.0
+          name: "Music v2.9.0"
+          make_latest: true
           body: |
-            ### Music v2.5.0
-            - **Author:** Chandan
+            ### Music v2.9.0
+            - **Author:** Chandan Kumar
             - **Instagram:** [@chandan_krr_singh](https://www.instagram.com/chandan_krr_singh)
             - **Application Name:** Music
+            - Updated to latest upstream SimpMusic v2.9.0 base (versionCode 66) with custom Music branding, icon, and credits.
             - Pre-signed APK ready to install on Android devices.
           files: output_apks/*.apk
           token: ${{ secrets.GITHUB_TOKEN }}
