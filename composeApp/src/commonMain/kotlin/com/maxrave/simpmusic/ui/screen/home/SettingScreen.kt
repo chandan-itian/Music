@@ -913,24 +913,6 @@ fun SettingScreen(
                         shape = SettingGroupShape,
                         containerColor = settingGroupBackground(),
                     )
-                    // First of all, so a user with a problem finds where to ask before anything else.
-                    SettingGroup(title = stringResource(Res.string.help_and_feedback)) {
-                        SettingItem(
-                            title = stringResource(Res.string.help_discord),
-                            subtitle = stringResource(Res.string.help_discord_description),
-                            onClick = { uriHandler.openUri(HelpLinks.DISCORD) },
-                        )
-                        SettingItem(
-                            title = stringResource(Res.string.help_report_bug),
-                            subtitle = stringResource(Res.string.help_report_bug_description),
-                            onClick = { uriHandler.openUri(HelpLinks.GITHUB_ISSUES) },
-                        )
-                        SettingItem(
-                            title = stringResource(Res.string.help_reddit),
-                            subtitle = stringResource(Res.string.help_reddit_description),
-                            onClick = { uriHandler.openUri(HelpLinks.REDDIT) },
-                        )
-                    }
                     // Above every section, and inside item 0 rather than an item of its own, for the
                     // glow reason above.
                     SettingGroup(
@@ -3020,25 +3002,6 @@ fun SettingScreen(
             item(key = "backup") {
                 SettingGroup(
                     title = stringResource(Res.string.backup),
-                    footer = {
-                        val beforeUrl = stringResource(Res.string.import_data_intro).substringBefore("https://www.simpmusic.org/tools")
-                        val afterUrl = stringResource(Res.string.import_data_intro).substringAfter("https://www.simpmusic.org/tools")
-                        Text(
-                            buildAnnotatedString {
-                                append(beforeUrl)
-                                withLink(
-                                    LinkAnnotation.Url(
-                                        "https://www.simpmusic.org/tools",
-                                        TextLinkStyles(style = SpanStyle(color = MaterialTheme.colorScheme.primary)),
-                                    ),
-                                ) {
-                                    append("https://www.simpmusic.org/tools")
-                                }
-                                append(afterUrl)
-                            },
-                            style = typo().bodySmall,
-                        )
-                    },
                 ) {
                     SettingItem(
                         title = stringResource(Res.string.backup_downloaded),
@@ -3188,54 +3151,6 @@ fun SettingScreen(
                         },
                     )
                     SettingItem(
-                        title = stringResource(Res.string.auto_check_for_update),
-                        subtitle = stringResource(Res.string.auto_check_for_update_description),
-                        switch = (autoCheckUpdate to { viewModel.setAutoCheckUpdate(it) }),
-                    )
-                    // Only builds that can report have the switch: FOSS installs no sink.
-                    if (Telemetry.isAvailable) {
-                        SettingItem(
-                            title = stringResource(Res.string.usage_statistics),
-                            subtitle = stringResource(Res.string.usage_statistics_description),
-                            switch = (usageStatistics to { viewModel.setUsageStatistics(it) }),
-                        )
-                    }
-                    SettingItem(
-                        title = stringResource(Res.string.update_channel),
-                        subtitle =
-                            if (updateChannel == DataStoreManager.FDROID) {
-                                "F-Droid"
-                            } else {
-                                "SimpMusic GitHub Release"
-                            },
-                        onClick = {
-                            viewModel.setAlertData(
-                                SettingAlertState(
-                                    title = runBlocking { getString(Res.string.update_channel) },
-                                    selectOne =
-                                        SettingAlertState.SelectData(
-                                            listSelect =
-                                                listOf(
-                                                    (updateChannel == DataStoreManager.FDROID) to "F-Droid",
-                                                    (updateChannel == DataStoreManager.GITHUB) to "SimpMusic GitHub Release",
-                                                ),
-                                        ),
-                                    confirm =
-                                        runBlocking { getString(Res.string.change) } to { state ->
-                                            viewModel.setUpdateChannel(
-                                                when (state.selectOne?.getSelected()) {
-                                                    "F-Droid" -> DataStoreManager.FDROID
-                                                    "SimpMusic GitHub Release" -> DataStoreManager.GITHUB
-                                                    else -> DataStoreManager.GITHUB
-                                                },
-                                            )
-                                        },
-                                    dismiss = runBlocking { getString(Res.string.cancel) },
-                                ),
-                            )
-                        },
-                    )
-                    SettingItem(
                         title = stringResource(Res.string.check_for_update),
                         subtitle = checkForUpdateSubtitle,
                         onClick = {
@@ -3244,7 +3159,7 @@ fun SettingScreen(
                     )
                     SettingItem(
                         title = stringResource(Res.string.author),
-                        subtitle = "Chandan Kumar",
+                        subtitle = "Chandan Singh",
                     )
                     SettingItem(
                         title = "Follow me on Instagram",
